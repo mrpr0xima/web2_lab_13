@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: lab13
+      POSTGRES_USER: lab13
+      POSTGRES_PASSWORD: lab13
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgres://lab13:lab13@db:5432/lab13
+    ports:
+      - "127.0.0.1:8080:3000"
+    volumes:
+      - ./public:/app/public
+      - ./server.js:/app/server.js
+    command: ["node", "--watch", "server.js"]
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Автокаталог — Лабораторна №5</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="shell"><p>Вебінтерфейс для роботи з базою даних PostgreSQL</p></div></header>
+<main class="shell">
+  <nav aria-label="Таблиці бази даних">
+    <button type="button" data-table="cars" class="active">Автомобілі</button>
+    <button type="button" data-table="engines">Двигуни</button>
+    <button type="button" data-table="equipment">Стандартне обладнання</button>
+  </nav>
+  <section class="panel">
+    <div class="heading"><div><h2 id="table-title">Автомобілі</h2><p id="count"></p></div><button id="add" class="primary" type="button">+ Додати запис</button></div>
+    <p id="message" role="status" hidden></p>
+    <div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+  <section id="editor" class="panel" hidden>
+    <h2 id="editor-title">Новий запис</h2>
+    <form id="record-form"><div id="fields" class="fields"></div><div class="actions"><button type="submit" class="primary">Зберегти</button><button type="button" id="cancel">Скасувати</button></div><p id="form-error" role="alert" hidden></p></form>
+  </section>
+</main>
+</body>
+</html>
